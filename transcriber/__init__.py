@@ -1,1 +1,1 @@
-"""Transcriber module — OpenAI Whisper cloud API."""
+"""Transcriber module — Whisper Large v3 via Groq (cloud API)."""

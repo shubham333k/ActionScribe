@@ -299,8 +299,8 @@ with st.sidebar:
     st.markdown("""
     **AI Meeting-to-Action Pipeline**
     
-    - 🎙️ Whisper API transcription
-    - 🤖 GPT-4o extraction
+    - 🎙️ Whisper Large v3 transcription (Groq)
+    - 🤖 LLM extraction (Groq)
     - ⚡ Priority scoring (1-25)
     - 📋 Notion task creation
     - 💬 Slack notifications
@@ -334,7 +334,7 @@ with left_col:
         <div style='background:rgba(102,126,234,0.08);border:1px solid rgba(102,126,234,0.2);
         border-radius:10px;padding:0.8rem;margin-bottom:1rem;font-size:0.85rem;color:#8b9dc3;'>
         ℹ️ Max 25 MB · Supported: mp3, wav, m4a, ogg, webm<br>
-        Your file is transcribed via <strong>OpenAI Whisper API</strong> — no GPU needed.
+        Your file is transcribed via <strong>Whisper Large v3 on Groq</strong> — no GPU needed.
         </div>
         """, unsafe_allow_html=True)
 

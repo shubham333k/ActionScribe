@@ -57,7 +57,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024  # 25 MB — OpenAI Whisper API limit
+MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024  # 25 MB upload limit (Groq Whisper free-tier file-size limit)
 
 ALLOWED_AUDIO_TYPES = {
     "audio/mpeg",
@@ -94,7 +94,7 @@ async def health_check():
 @app.post("/api/v1/transcribe", tags=["Transcription"])
 async def transcribe_audio(audio_file: UploadFile = File(...)):
     """
-    Transcribe an audio file to text using OpenAI Whisper API (cloud).
+    Transcribe an audio file to text using Whisper Large v3 via Groq (cloud).
 
     - Supported formats: mp3, wav, m4a, ogg, webm, mp4
     - Max file size: 25 MB

@@ -40,6 +40,8 @@
 
 - [Screenshots](#-screenshots)
 
+- [Benchmarks](#-benchmarks)
+
 - [Contributing](#-contributing)
 
 - [License](#-license)
@@ -50,7 +52,7 @@
 
 **ActionScribe** is an innovative, AI-powered solution designed to streamline post-meeting workflows by automating the identification, prioritization, and distribution of action items. Leveraging a sophisticated **LangGraph** agent architecture, ActionScribe transforms raw meeting audio or transcripts into structured, actionable tasks, significantly reducing manual effort and improving team productivity.
 
-The system integrates seamlessly with popular project management and communication tools like Notion and Slack, ensuring that critical tasks are promptly assigned and communicated. By utilizing **Groq** for lightning-fast inference with Whisper Large v3 for transcription and Llama-3.3-70B for extraction, ActionScribe delivers near real-time processing capabilities. This robust pipeline ensures that no action item is missed, and teams can focus on execution rather than tedious documentation.
+The system integrates seamlessly with popular project management and communication tools like Notion and Slack, ensuring that critical tasks are promptly assigned and communicated. By utilizing **Groq** for fast inference with Whisper Large v3 for transcription and GPT-OSS-120B for extraction, ActionScribe turns a short meeting recording or transcript into structured tasks in seconds (see [Benchmarks](#-benchmarks)). This robust pipeline ensures that no action item is missed, and teams can focus on execution rather than tedious documentation.
 
 ---
 
@@ -59,7 +61,7 @@ The system integrates seamlessly with popular project management and communicati
 | Feature | Description |
 | --- | --- |
 | 🎙️ **Audio & Text Ingestion** | Supports direct upload of `.mp3`/`.wav` audio recordings or pasting raw meeting transcripts for flexible input. |
-| ⚡ **Lightning-Fast AI Processing** | Powered by Groq's LPU infrastructure, enabling near-instant transcription via Whisper Large v3 and intelligent extraction with Llama-3.3-70B. |
+| ⚡ **Fast AI Processing** | Groq-hosted Whisper Large v3 transcription and GPT-OSS-120B extraction; a shared LLM client keeps each agent call at roughly 2-4 s (median, see [Benchmarks](#-benchmarks)). |
 | 🧠 **Multi-Agent LangGraph Pipeline** | Orchestrates a sophisticated workflow involving Extractor, Prioritizer, Formatter, and Dispatcher agents to ensure comprehensive task management. |
 | 📊 **Intelligent Priority Scoring** | Utilizes an LLM to assign a priority score (1-25) based on the urgency and business impact of each action item. |
 | 🔗 **Notion Integration** | Automatically creates detailed database pages in Notion for every extracted task, facilitating organized project management. |
@@ -92,7 +94,7 @@ graph TD
 | --- | --- | --- |
 | **Frontend** | Streamlit | Interactive web dashboard for user input and results display. |
 | **Backend** | FastAPI, Python 3.11+ | High-performance REST API server for orchestrating the pipeline. |
-| **AI/LLM** | LangChain, LangGraph, Groq (Llama-3.3 70B & Whisper Large v3) | Core AI engine for transcription, extraction, prioritization, and formatting. |
+| **AI/LLM** | LangChain, LangGraph, Groq (GPT-OSS-120B & Whisper Large v3) | Core AI engine for transcription, extraction, prioritization, and formatting. |
 | **Integrations** | Notion REST API, Slack Incoming Webhooks | Seamless dispatch of action items to project management and communication platforms. |
 | **Infrastructure** | Docker, Docker Compose | Containerization for easy setup, deployment, and scalability. |
 
@@ -117,7 +119,7 @@ ActionScribe/
 │   └── slack_mcp.py             # Handles dispatching summaries to Slack
 ├── 📁 transcriber/               # Audio transcription module
 │   ├── __init__.py
-│   └── whisper_api.py           # Integrates with OpenAI Whisper API via Groq
+│   └── whisper_api.py           # Whisper Large v3 transcription via Groq
 ├── 📁 ui/                        # Streamlit frontend application
 │   └── app.py                   # Streamlit dashboard for user interaction
 ├── 📁 tests/                     # Unit and integration tests
@@ -169,6 +171,7 @@ Open `.env` and fill in your details:
 
 ```
 GROQ_API_KEY=gsk_your_groq_api_key_here
+GROQ_MODEL=openai/gpt-oss-120b
 NOTION_API_KEY=secret_your_notion_api_key_here
 NOTION_DATABASE_ID=your_notion_database_id_here
 SLACK_WEBHOOK_URL=https://hooks.slack.com/services/your/slack/webhook/url
@@ -249,7 +252,7 @@ Key endpoints exposed by the FastAPI backend:
 | Method | Endpoint | Description | Auth Required |
 | --- | --- | --- | --- |
 | `GET` | `/api/health` | Service health check. | No |
-| `POST` | `/api/v1/transcribe` | Transcribe an audio file to text using OpenAI Whisper API (cloud ). | No |
+| `POST` | `/api/v1/transcribe` | Transcribe an audio file to text using Whisper Large v3 via Groq (cloud). | No |
 | `POST` | `/api/v1/pipeline/process` | Full pipeline: Audio or Transcript → Action Items → Notion + Slack. | No |
 | `GET` | `/docs` | Interactive Swagger UI for API documentation. | No |
 
@@ -280,6 +283,25 @@ Here are some screenshots of the ActionScribe dashboard in action:
 
 ---
 
+## 📊 Benchmarks
+
+Measured with `eval_actionscribe.py` (Groq `whisper-large-v3` + `openai/gpt-oss-120b`). This is a small, hand-written test set, so treat the numbers as indicative, not as a general accuracy claim.
+
+| Metric | Result |
+|---|---|
+| Test set | 5 transcripts, 12 expected action items (1 discussion-only transcript with none) |
+| Action-item recall | 12 / 12 |
+| Owner correct (of matched) | 12 / 12 |
+| Explicit deadlines correct | 9 / 9 |
+| Items extracted from the no-action transcript | 0 |
+| Transcription (sample clip, synthetic speech) | ~1.6 s, 4.8% WER |
+| Per-agent latency (median) | extractor ~2.2 s, prioritizer ~2.2 s, formatter ~4.5 s |
+| End-to-end latency (median, n=4) | ~8.7 s (max ~25 s) |
+
+Re-running: add your `GROQ_API_KEY` to `.env`, then `python eval_actionscribe.py`.
+
+---
+
 ## 🤝 Contributing
 
 Contributions are welcome! Please follow these steps:
@@ -297,9 +319,9 @@ Contributions are welcome! Please follow these steps:
 Please ensure your code passes the existing test suite:
 
 ```bash
-# For backend tests
-cd ActionScribe/tests
-pytest -v
+# Run the full test suite from the repository root
+cd ActionScribe
+python -m pytest -q
 ```
 
 ---
