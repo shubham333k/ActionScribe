@@ -1,7 +1,7 @@
 """
 agents/prioritizer_agent.py
 ────────────────────────────
-Assigns priority scores to extracted action items using GPT-4o.
+Assigns priority scores to extracted action items using a Groq-hosted LLM.
 
 Scoring model: urgency_score (1-5) × impact_score (1-5) = priority_score (1-25)
 
@@ -11,14 +11,14 @@ Priority Labels:
    6-11 → Medium
     1-5 → Low
 
-Uses GPT-4o via LangChain — no GPU required.
+Uses a Groq-hosted LLM via LangChain — no GPU required.
 """
 
 import json
 import logging
 
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_groq import ChatGroq
+from agents.llm import get_llm
 
 logger = logging.getLogger(__name__)
 
@@ -61,7 +61,7 @@ def run_prioritizer(raw_items: list) -> list:
     if not raw_items:
         logger.warning("Prioritizer received empty item list — returning empty.")
         return []
-    llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.0)
+    llm = get_llm()
     prompt = ChatPromptTemplate.from_messages([
         ("system", PRIORITIZER_SYSTEM_PROMPT),
         ("user", "Action items to prioritize:\n\n{items}"),

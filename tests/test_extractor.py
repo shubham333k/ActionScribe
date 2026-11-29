@@ -7,7 +7,7 @@ from agents.extractor_agent import run_extractor
 
 class TestExtractorAgent:
 
-    @patch("agents.extractor_agent.ChatOpenAI")
+    @patch("agents.extractor_agent.get_llm")
     def test_extracts_explicit_action(self, mock_llm_class):
         """Clear assignment should be extracted successfully."""
         mock_llm = MagicMock()
@@ -33,7 +33,7 @@ class TestExtractorAgent:
         result = run_extractor("")
         assert result == []
 
-    @patch("agents.extractor_agent.ChatOpenAI")
+    @patch("agents.extractor_agent.get_llm")
     def test_handles_invalid_json_gracefully(self, mock_llm_class):
         """If the LLM outputs invalid JSON, a fallback review task is returned."""
         mock_llm = MagicMock()

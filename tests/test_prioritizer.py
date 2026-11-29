@@ -7,7 +7,7 @@ from agents.prioritizer_agent import run_prioritizer
 
 class TestPrioritizerAgent:
 
-    @patch("agents.prioritizer_agent.ChatOpenAI")
+    @patch("agents.prioritizer_agent.get_llm")
     def test_priority_scoring(self, mock_llm_class):
         """Action item prioritization scores should match structured format."""
         mock_llm = MagicMock()
@@ -35,7 +35,7 @@ class TestPrioritizerAgent:
         result = run_prioritizer([])
         assert result == []
 
-    @patch("agents.prioritizer_agent.ChatOpenAI")
+    @patch("agents.prioritizer_agent.get_llm")
     def test_handles_invalid_json_fallback(self, mock_llm_class):
         """Should gracefully fall back to default scores if LLM output fails to parse."""
         mock_llm = MagicMock()

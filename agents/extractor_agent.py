@@ -4,14 +4,14 @@ agents/extractor_agent.py
 LLM-based meeting transcript analyzer.
 Extracts all action items (explicit and implicit) as structured JSON.
 
-Uses GPT-4o via LangChain — no GPU required.
+Uses a Groq-hosted LLM via LangChain — no GPU required.
 """
 
 import json
 import logging
 
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_groq import ChatGroq
+from agents.llm import get_llm
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +57,7 @@ def run_extractor(transcript: str) -> list:
     """
     Parse a meeting transcript and extract all action items.
 
-    Uses GPT-4o via LangChain ChatOpenAI — cloud API, no GPU.
+    Uses a Groq-hosted LLM via LangChain (ChatGroq) — cloud API, no GPU.
 
     Args:
         transcript: Raw meeting transcript text.
@@ -70,7 +70,7 @@ def run_extractor(transcript: str) -> list:
         logger.warning("Empty transcript passed to extractor — returning empty list.")
         return []
 
-    llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.0)
+    llm = get_llm()
 
     prompt = ChatPromptTemplate.from_messages([
         ("system", EXTRACTOR_SYSTEM_PROMPT),
