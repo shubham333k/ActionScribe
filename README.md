@@ -9,7 +9,7 @@
 
 | Service  | Link |
 |----------|------|
-| Frontend | [Streamlit App](https://your-streamlit-app-url.streamlit.app) |
+| Frontend | [Streamlit App](https://actionscribe-gkhtcwmcsqnzyqykchfzc9.streamlit.app/) |
 | Backend  | [API](https://actionscribe-backend.onrender.com) |
 | API Docs | [Swagger](https://actionscribe-backend.onrender.com/docs) |
 
