@@ -149,6 +149,20 @@ st.markdown("""
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
+
+    /* Keep sidebar toggle visible */
+    [data-testid="collapsedControl"] {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    /* Optional: Make sidebar always expanded */
+    section[data-testid="stSidebar"] {
+        transform: none !important;
+        visibility: visible !important;
+    } 
+    	
 </style>
 """, unsafe_allow_html=True)
 
