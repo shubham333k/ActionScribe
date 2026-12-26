@@ -33,7 +33,7 @@ st.set_page_config(
     page_title="AI Meeting Action Engine",
     page_icon="🤖",
     layout="wide",
-    initial_sidebar_state="locked",
+    initial_sidebar_state="expanded",
 )
 
 BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
