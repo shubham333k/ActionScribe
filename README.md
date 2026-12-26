@@ -4,14 +4,27 @@
 
 ### *AI-Powered Meeting-to-Action Pipeline*
 
+<div align="center">
 
 ## 🚀 Live Demo
 
-| Service  | Link |
-|----------|------|
-| Frontend | [Streamlit App](https://actionscribe-gkhtcwmcsqnzyqykchfzc9.streamlit.app/) |
-| Backend  | [API](https://actionscribe-backend.onrender.com) |
-| API Docs | [Swagger](https://actionscribe-backend.onrender.com/docs) |
+<p>
+  <a href="https://actionscribe-gkhtcwmcsqnzyqykchfzc9.streamlit.app/">
+    <img src="https://img.shields.io/badge/🌐_Open_App-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open Streamlit App"/>
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://actionscribe-backend.onrender.com/docs">
+    <img src="https://img.shields.io/badge/📖_API_Docs-Swagger-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="API Documentation"/>
+  </a>
+</p>
+
+| Service | Status | Link |
+|---------|--------|------|
+| **Frontend Dashboard** | ![Live](https://img.shields.io/badge/Live-00C853?style=flat-square) | [Open App](https://actionscribe-gkhtcwmcsqnzyqykchfzc9.streamlit.app/) |
+| **Backend API** | ![Live](https://img.shields.io/badge/Live-00C853?style=flat-square) | [API Endpoint](https://actionscribe-backend.onrender.com) |
+| **Interactive Docs** | ![Live](https://img.shields.io/badge/Live-00C853?style=flat-square) | [Swagger UI](https://actionscribe-backend.onrender.com/docs) |
+
+</div>
 
 <p>
 <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
