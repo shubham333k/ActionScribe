@@ -294,17 +294,6 @@ ActionScribe is designed with robust integrations and considerations for secure 
 
 ---
 
-## 📸 Screenshots
-
-Here are some screenshots of the ActionScribe dashboard in action:
-
-<div align="center">
-<img src="assets/dashboard.png" alt="ActionScribe Dashboard Screenshot" width="800"/>
-  <p><i>The main dashboard showing audio upload, transcript input, and extracted action items.</i></p>
-</div>
-
----
-
 ## 📊 Benchmarks
 
 Measured with `eval_actionscribe.py` (Groq `whisper-large-v3` + `openai/gpt-oss-120b`). This is a small, hand-written test set, so treat the numbers as indicative, not as a general accuracy claim.
