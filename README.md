@@ -4,6 +4,15 @@
 
 ### *AI-Powered Meeting-to-Action Pipeline*
 
+
+## 🚀 Live Demo
+
+| Service  | Link |
+|----------|------|
+| Frontend | [Streamlit App](https://your-streamlit-app-url.streamlit.app) |
+| Backend  | [API](https://actionscribe-backend.onrender.com) |
+| API Docs | [Swagger](https://actionscribe-backend.onrender.com/docs) |
+
 <p>
 <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
